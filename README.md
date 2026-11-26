@@ -24,18 +24,23 @@
 
 ---
 
-## Core Architecture & Design Capabilities
+## Core Architecture &amp; Intended Design Capabilities
 
-- **Multi-Provider LLM Key Pooling & Cooldown Failover:** Load-balances generation requests across OpenAI (`GPT-4o`), Anthropic (`Claude 3.5 Sonnet`), and Groq (`Llama 3`) pools with automatic rate-limit cooldown failover and content-hash prompt caching.
-- **Persistent Browser Automation (`Playwright`):** Headless/headed `asyncio` worker flows featuring persistent session contexts, humanized action pacing, dynamic form hydration, and anti-bot backoff controls.
-- **Semantic ATS Scoring Engine:** Computes vectorized keyword overlap and role fit scores across 18+ career portal adapters before queueing execution tasks.
-- **Resilient Local Persistence (`SQLite3`):** Tracks task state transitions, application receipts, structured JSON execution logs, and SHA-256 hash-deduplicated submission guards.
+- **Multi-Provider LLM Key Pooling &amp; Cooldown Failover:** Designed to load-balance generation requests across OpenAI, Anthropic, and Groq pools with automatic rate-limit cooldown failover and content-hash prompt caching.
+- **Persistent Browser Automation (`Playwright`):** Blueprinted for headless/headed `asyncio` worker flows featuring persistent session contexts, paced actions, dynamic form hydration, and backoff controls.
+- **Semantic ATS Scoring Pipeline:** Blueprint for vectorized keyword overlap and role-fit scoring across career portal adapters prior to queuing tasks.
+- **Resilient Local Persistence (`SQLite3`):** Designed for task state transitions, receipt logs, and SHA-256 hash-deduplicated submission guards.
 
----
+## Architecture Patterns &amp; Intended Skill Domain
 
-## Intended Setup Pattern
+- **Asynchronous Orchestration Patterns:** Structured `asyncio` worker pools, exponential retry backoff, and provider-agnostic LLM routing abstractions.
+- **Idempotency &amp; Deduplication Modeling:** Hash-keyed state transitions in SQLite3 to prevent duplicate external submissions on network retry.
+- **Honest Scope Note:** This repository intentionally contains **only architectural documentation, system design diagrams (`docs/assets/`), `.gitignore`, and intended setup instructions** (`README.md`) — runnable application source code is not yet published here.
+
+## Planned Project Structure &amp; Setup Pattern
 
 ```bash
+# Blueprint environment workflow (source files not yet committed in this repo)
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -43,4 +48,4 @@ python main.py
 ```
 
 ## License
-MIT License · *Note: This repository currently hosts architectural documentation and workflow diagrams (`README.md`, `docs/assets/`, `.gitignore`).*
+MIT License — Architectural Design Showcase by [Ridhaant Ajoy Thackur](https://github.com/Ridhaant).
